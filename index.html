@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE Store - 奢品精选</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c9a96e;
+            --bg: #fafafa;
+            --text: #333;
+            --light: #fff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #b8944f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Products */
+        .products {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #888;
+            font-weight: 300;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 380px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #ccc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--accent);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .price-current {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .price-original {
+            font-size: 0.95rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--accent);
+        }
+
+        /* Features */
+        .features {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 2rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #f5f5f5;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        .footer-links h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.5;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .btn {
+                display: block;
+                margin: 0.5rem auto;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            background: white;
+            max-width: 900px;
+            width: 90%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+
+        .lightbox-image {
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: #ccc;
+            min-height: 400px;
+        }
+
+        .lightbox-details {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">LUXE</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#products">产品</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+            <div class="cart-icon" onclick="showToast('购物车功能开发中...')">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="mobile-menu-btn">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>奢品之选</h1>
+            <p>精选全球优质好物，为您呈现非凡品质</p>
+            <a href="#products" class="btn">探索新品</a>
+            <a href="#about" class="btn btn-outline">了解更多</a>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2>热门产品</h2>
+            <p>精选推荐，品质保障</p>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be inserted by JS -->
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="about">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">✈️</div>
+                <div class="feature-title">全球直采</div>
+                <div class="feature-text">源头直采，确保正品品质</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">正品保障</div>
+                <div class="feature-text">全链路品控，假一赔十</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-title">快速配送</div>
+                <div class="feature-text">下单即发，48小时送达</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <div class="feature-title">专属客服</div>
+                <div class="feature-text">7×24小时贴心服务</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="section-title">
+            <h2>订阅资讯</h2>
+            <p>第一时间获取新品资讯和专属优惠</p>
+        </div>
+        <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="请输入您的邮箱" required>
+            <button type="submit">订阅</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>LUXE</h3>
+                <p>专注高端品质，甄选全球好物。<br>让生活更有格调。</p>
+            </div>
+            <div class="footer-links">
+                <h4>购物</h4>
+                <ul>
+                    <li><a href="#products">全部商品</a></li>
+                    <li><a href="#">新品上架</a></li>
+                    <li><a href="#">热销榜单</a></li>
+                    <li><a href="#">品牌专区</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>帮助</h4>
+                <ul>
+                    <li><a href="#">配送说明</a></li>
+                    <li><a href="#">退换政策</a></li>
+                    <li><a href="#">支付方式</a></li>
+                    <li><a href="#">联系客服</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>关于</h4>
+                <ul>
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#">隐私条款</a></li>
+                    <li><a href="#">用户协议</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 LUXE Store. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span>✓</span>
+        <span id="toastMessage">已添加到购物车</span>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-close" onclick="closeLightbox()">×</div>
+        <div class="lightbox-content">
+            <div class="lightbox-image" id="lightboxImage">👜</div>
+            <div class="lightbox-details">
+                <div class="product-category" id="lightboxCategory">奢侈品</div>
+                <h2 class="product-name" id="lightboxName">经典手提包</h2>
+                <div class="product-price">
+                    <span class="price-current" id="lightboxPrice">¥2,880</span>
+                    <span class="price-original" id="lightboxOriginal">¥3,600</span>
+                </div>
+                <p style="margin: 1.5rem 0; color: #666; font-size: 0.95rem;" id="lightboxDesc">
+                    精选意大利头层牛皮，传统手工工艺打造，简约而不简单的设计，适合各种场合。
+                </p>
+                <div class="product-actions">
+                    <button class="btn-add-cart" onclick="addToCart()">加入购物车</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: '经典意式手提包',
+                category: '箱包皮具',
+                price: 2880,
+                original: 3600,
+                icon: '👜',
+                badge: '热销',
+                desc: '精选意大利头层牛皮，传统手工工艺打造，简约而不简单的设计，适合各种场合。'
+            },
+            {
+                id: 2,
+                name: '瑞士精工腕表',
+                category: '钟表配饰',
+                price: 12800,
+                original: 15800,
+                icon: '⌚',
+                badge: '新品',
+                desc: '瑞士原装机芯，蓝宝石玻璃表镜，30米防水，经典设计永不过时。'
+            },
+            {
+                id: 3,
+                name: '限量版运动鞋',
+                category: '潮流鞋履',
+                price: 1680,
+                original: 2200,
+                icon: '👟',
+                badge: '',
+                desc: '联名限量设计，轻盈透气鞋底，舒适脚感，街头时尚首选。'
+            },
+            {
+                id: 4,
+                name: '羊绒针织围巾',
+                category: '配饰',
+                price: 880,
+                original: 1200,
+                icon: '🧣',
+                badge: '推荐',
+                desc: '100%内蒙古山羊绒，柔软亲肤，保暖性能极佳，经典格纹设计。'
+            },
+            {
+                id: 5,
+                name: '智能蓝牙耳机',
+                category: '数码配件',
+                price: 1299,
+                original: 1699,
+                icon: '🎧',
+                badge: '',
+                desc: '主动降噪技术，30小时超长续航，高保真音质，无线充电。'
+            },
+            {
+                id: 6,
+                name: '香氛蜡烛礼盒',
+                category: '家居生活',
+                price: 458,
+                original: 580,
+                icon: '🕯️',
+                badge: '新品',
+                desc: '法国进口香氛，天然植物蜡，燃烧时间长达50小时，精美礼盒包装。'
+            },
+            {
+                id: 7,
+                name: '设计师太阳镜',
+                category: '眼镜配饰',
+                price: 980,
+                original: 1380,
+                icon: '🕶️',
+                badge: '',
+                desc: '意大利醋酸纤维框架，UV400防护镜片，经典飞行员款型。'
+            },
+            {
+                id: 8,
+                name: '高级护肤套装',
+                category: '美妆护肤',
+                price: 1680,
+                original: 2200,
+                icon: '💄',
+                badge: '热销',
+                desc: 'SK-II经典护肤套装，包含神仙水和小灯泡精华，改善肌肤状态。'
+            }
+        ];
+
+        let cartCount = 0;
+        let currentProduct = null;
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="openLightbox(${product.id})">
+                    ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    <div class="product-image">${product.icon}</div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">
+                            <span class="price-current">¥${product.price.toLocaleString()}</span>
+                            <span class="price-original">¥${product.original.toLocaleString()}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="event.stopPropagation(); addToCartFromProduct(${product.id})">
+                                加入购物车
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Lightbox
+        function openLightbox(id) {
+            currentProduct = products.find(p => p.id === id);
+            if (!currentProduct) return;
+
+            document.getElementById('lightboxImage').textContent = currentProduct.icon;
+            document.getElementById('lightboxCategory').textContent = currentProduct.category;
+            document.getElementById('lightboxName').textContent = currentProduct.name;
+            document.getElementById('lightboxPrice').textContent = `¥${currentProduct.price.toLocaleString()}`;
+            document.getElementById('lightboxOriginal').textContent = `¥${currentProduct.original.toLocaleString()}`;
+            document.getElementById('lightboxDesc').textContent = currentProduct.desc;
+
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Cart
+        function addToCartFromProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cartCount++;
+                document.getElementById('cartCount').textContent = cartCount;
+                showToast(`「${product.name}」已添加到购物车`);
+            }
+        }
+
+        function addToCart() {
+            if (currentProduct) {
+                cartCount++;
+                document.getElementById('cartCount').textContent = cartCount;
+                showToast(`「${currentProduct.name}」已添加到购物车`);
+                closeLightbox();
+            }
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Newsletter
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            showToast(`邮箱 ${input.value} 订阅成功！`);
+            input.value = '';
+        }
+
+        // Close lightbox on outside click
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Init
+        renderProducts();
+    </script>
+</body>
+</html>
